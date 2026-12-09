@@ -69,7 +69,7 @@ SKILL.md 只保留高频步骤和硬规则；详细接口、来源、排障放 `
 | 版本位 | 位置 | 规则 |
 | --- | --- | --- |
 | skill 版本 | `SKILL.md` → `metadata.version` | 独立 semver，首发 `1.0.0`；功能变更 minor，文案/描述 patch |
-| CLI 兼容版本 | `scripts/lib/cli.mjs` → `CLI_PIN`、`metadata.cli-version` | 最低兼容版本：本地 CLI >= 该版本时复用，否则 npx 使用该精确版本；升级前先跑功能矩阵 |
+| CLI 兼容版本 | `scripts/cli.mjs` → `CLI_PIN`、`metadata.cli-version` | 最低兼容版本：本地 CLI >= 该版本时复用，否则 npx 使用该精确版本；升级前先跑功能矩阵 |
 | 发布 tag | `skill-vX.Y.Z` | 与 npm 的 `v0.1.x` 区分 |
 
 CLI 发版后 1 周内：更新 `CLI_PIN` → 跑 `node --test test/skill/*.test.mjs` + 本地生命周期验证 → 更新 references 中受影响的行为 → 发 skill patch。CI 会对比 pin 与 npm 最新版并输出 warning（不失败）。

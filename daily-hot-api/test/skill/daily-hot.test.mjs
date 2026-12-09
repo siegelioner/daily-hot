@@ -15,8 +15,8 @@ import {
   neutralCwd,
   parseVersion,
   runCommand,
-} from '../../skills/daily-hot-api/scripts/lib/cli.mjs';
-import { normalizeBaseUrl } from '../../skills/daily-hot-api/scripts/lib/http.mjs';
+} from '../../skills/daily-hot-api/scripts/cli.mjs';
+import { normalizeBaseUrl } from '../../skills/daily-hot-api/scripts/http.mjs';
 import {
   buildHotQuery,
   normalizeBrief,

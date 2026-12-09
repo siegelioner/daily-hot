@@ -13,19 +13,19 @@
 
 import { pathToFileURL } from 'node:url';
 
-import { detectCli, nodeVersionInfo } from './lib/cli.mjs';
+import { detectCli, nodeVersionInfo } from './cli.mjs';
 import {
   EXIT_CODES,
   SkillError,
   usageError,
-} from './lib/errors.mjs';
-import { requestJson, truncate } from './lib/http.mjs';
+} from './errors.mjs';
+import { requestJson, truncate } from './http.mjs';
 import {
   ensureService,
   inspectService,
   resolveSkillHome,
   stopSkillService,
-} from './lib/service.mjs';
+} from './service.mjs';
 
 const SKILL_VERSION = '1.0.0';
 const DEFAULT_LIMIT = 10;

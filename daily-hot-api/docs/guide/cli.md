@@ -350,7 +350,7 @@ npm view @qiangdx/daily-hot-api version --registry=https://registry.npmjs.org/
 
 | 位置 | 内容 |
 | --- | --- |
-| `skills/daily-hot-api/scripts/lib/cli.mjs` | `CLI_PIN` |
+| `skills/daily-hot-api/scripts/cli.mjs` | `CLI_PIN` |
 | `skills/daily-hot-api/SKILL.md` | `metadata.cli-version` |
 | `skills/daily-hot-api/references/troubleshooting.md` | `npx --yes @qiangdx/daily-hot-api@<版本>`、`npm i -g` 示例 |
 | `docs/development/agent-skill.md` | CLI 固定版本说明 |

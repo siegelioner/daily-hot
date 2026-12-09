@@ -1,5 +1,10 @@
 ---
 name: daily-hot-api
+version: "1.0.0"
+display_name: 每日热榜聚合
+display_name_en: Daily Hot Lists
+description_zh: 聚合 90 余个中文与全球平台的热榜（微博热搜、抖音、头条、快手、知乎热榜、B站、百度、京东、淘宝、GitHub 等），支持跨平台汇总、历史热点检索与 AI 每日简报。
+description_en: Aggregate real-time hot lists from 90+ Chinese and global platforms, with cross-platform digests, saved-item history search, and AI daily briefs.
 description: Fetch real-time trending/hot lists from 60+ Chinese and global platforms (Weibo 微博热搜, Zhihu 知乎热榜, Bilibili, Baidu, Douyin 抖音, Toutiao, Hacker News, GitHub, 财联社, 同花顺, etc.), search saved hot-item history, and read AI daily briefs through a local or self-hosted daily-hot-api service. Use when the user asks about 热搜/热榜/今日热点/舆情/趋势/榜单, what is trending on a Chinese platform, wants a cross-platform digest, or asks for a daily brief. Do not use for fetching full article text, scraping arbitrary URLs, or general web news without a hot-list source.
 license: MIT
 agent_created: true
