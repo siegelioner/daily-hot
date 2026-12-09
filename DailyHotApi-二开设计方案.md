@@ -510,3 +510,5 @@ corepack pnpm dev
 
 改造后两个服务已启动用于验证（后端 6689 / 前端 3000，前端为生产模式 `next start`）。启动命令见 D.5；后端**必须清除代理环境变量**，否则 axios 会被本地代理 `127.0.0.1:61905` 拦截。
 - 详细见 `daily-hot-frontend/README-aggregator.md`。
+
+**2026-12-09 补充（前端平台扩充）**：上述 47/47 为当时的实施记录。此后前端展示平台由 47 扩充至 **81 个 / 8 分类**（新增「生活服务」），API 路由同步为 81 个，全量自检 **81/81 通过**。共移除 12 个不可用源——4 个境外无镜像（`nytimes`/`mktnews`/`fastbull`/`producthunt`）与 8 个空源（`v2ex`/`linuxdo`/`nodeseek`/`hostloc`/`pcbeta`/`xueqiu`/`coolapk`/`freebuf`）；后端 94 源全部保留，接口可直连。完整清单见根目录 `数据源与平台名单.md`。
