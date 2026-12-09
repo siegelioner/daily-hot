@@ -43,10 +43,11 @@ npm_config_registry=https://registry.npmjs.org/ node scripts/daily-hot.mjs ensur
 
 ### 端口被占用
 
-- 脚本优先用 6689；被占用时自动换空闲端口，不需要手动处理。
+- 隔离实例首选 16689，刻意避开常用的 6689；16689 被占用时自动换空闲端口，不需要手动处理。
 - 用户自己的实例跑在自定义端口时，设置 `DAILY_HOT_API_LOCAL_PORT=<端口>` 让 skill 自动发现（比 `DAILY_HOT_API_BASE_URL` 少写协议/主机）。
+- 想让隔离实例固定到某个端口，用 `DAILY_HOT_API_SKILL_PORT=<端口>`；该端口被占用时仍会回落到空闲端口。
 - 如果启动仍失败，`ensure` 的输出里会有 `logFile` 路径，查看日志尾部。
-- 用户自己启动的实例占用默认端口时，skill 会直接复用（只读），不会另起实例。
+- 用户自己启动的实例占用 6689 时，skill 会直接复用（只读），不会另起实例。
 
 ### 服务启动了但 /health 不可达
 

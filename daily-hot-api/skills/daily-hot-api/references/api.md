@@ -26,7 +26,8 @@
 | `DAILY_HOT_API_BASE_URL` | 空 | 连接已有实例，优先级最高 |
 | `DAILY_HOT_API_SKILL_HOME` | `~/.daily-hot-api-skill` | 本 skill 隔离状态目录 |
 | `DAILY_HOT_API_CLI` | 空 | 指定 `daily-hot-api` 可执行文件 |
-| `DAILY_HOT_API_LOCAL_PORT` | `6689` | 默认探测/启动端口；用户实例跑在自定义端口时用它自动发现 |
+| `DAILY_HOT_API_LOCAL_PORT` | `6689` | 用户自建实例的探测端口；跑在自定义端口时用它自动发现 |
+| `DAILY_HOT_API_SKILL_PORT` | `16689` | 隔离实例的首选端口；被占用时自动换空闲端口 |
 
 ## 退出码
 
@@ -43,7 +44,7 @@
 1. `--base-url` / `DAILY_HOT_API_BASE_URL`：用户已有实例（只读）。
 2. `DAILY_HOT_API_SKILL_HOME` 中 CLI 状态文件指向的实例（本 skill 启动）。
 3. `http://127.0.0.1:6689`：用户自己启动的实例（只读，不 stop）。
-4. 自动启动隔离实例：最小配置，不连 Mongo，不开简报。
+4. 自动启动隔离实例：最小配置，首选端口 `16689`（被占用自动换空闲端口），不连 Mongo，不开简报。
 
 `stop` 只停第 2 种；其余一律不碰。
 

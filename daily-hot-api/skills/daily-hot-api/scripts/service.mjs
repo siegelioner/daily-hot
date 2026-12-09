@@ -26,7 +26,15 @@ import {
 } from './errors.mjs';
 import { getHealth, getReady, normalizeBaseUrl } from './http.mjs';
 
+/** 用户自建实例的默认端口，只用于探测，不作为隔离实例的候选端口。 */
 export const DEFAULT_PORT = 6689;
+
+/**
+ * skill 隔离实例的首选端口。刻意避开 6689：用户常用 6689 跑自己的后端，
+ * 隔离实例若也想抢这个端口，就会出现「被占用 → 换随机端口 → 下次又变」的漂移。
+ */
+export const ISOLATED_PORT = 16689;
+
 const START_TIMEOUT_MS = 90_000;
 
 /**
@@ -39,6 +47,19 @@ export function resolveLocalDefaultPort() {
   const port = Number(raw);
   if (!Number.isInteger(port) || port < 1 || port > 65535) {
     return DEFAULT_PORT;
+  }
+  return port;
+}
+
+/**
+ * 隔离实例首选端口。可用 DAILY_HOT_API_SKILL_PORT 覆盖。
+ */
+export function resolveIsolatedPort() {
+  const raw = process.env.DAILY_HOT_API_SKILL_PORT?.trim();
+  if (!raw) return ISOLATED_PORT;
+  const port = Number(raw);
+  if (!Number.isInteger(port) || port < 1 || port > 65535) {
+    return ISOLATED_PORT;
   }
   return port;
 }
@@ -108,7 +129,7 @@ async function findEphemeralPort() {
 }
 
 async function choosePort() {
-  const preferred = resolveLocalDefaultPort();
+  const preferred = resolveIsolatedPort();
   if (await isPortFree(preferred)) return preferred;
   return findEphemeralPort();
 }

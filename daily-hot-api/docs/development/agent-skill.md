@@ -46,6 +46,8 @@ SKILL.md 只保留高频步骤和硬规则；详细接口、来源、排障放 `
 
 解析顺序：`--base-url`/`DAILY_HOT_API_BASE_URL` → skill 状态目录 → 默认 6689 → 自动启动。
 
+- 自动启动的实例首选端口 16689（`DAILY_HOT_API_SKILL_PORT` 可覆盖），避开用户常用的 6689；被占用时自动换空闲端口。
+
 - 自动启动状态目录：`DAILY_HOT_API_SKILL_HOME`，默认 `~/.daily-hot-api-skill`。
 - 配置 `skill.env`：随机/默认端口、`BRIEF_ENABLED=false`、`SCHEDULER_AUTO_START=false`、`MONGODB_URI` 指向不可达地址（避免误连用户 Mongo）。
 - 启动标记：`.started-by-skill`；`stop` 只处理带标记的实例。

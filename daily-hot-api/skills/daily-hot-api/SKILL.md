@@ -79,7 +79,7 @@ node scripts/daily-hot.mjs hot zhihu --limit 10
 1. `--base-url` 或 `DAILY_HOT_API_BASE_URL`：连接用户已部署/自建的实例（只读）。
 2. `~/.daily-hot-api-skill` 状态目录：连接本 skill 之前启动的隔离实例。
 3. `http://127.0.0.1:6689`：用户自己用 CLI 启动的实例（只读，**绝不 stop**）。
-4. 都没有时自动启动隔离实例：最小配置、随机/默认端口、不连接 Mongo、不开简报。
+4. 都没有时自动启动隔离实例：最小配置、默认端口 `16689`（被占用则自动换空闲端口）、不连接 Mongo、不开简报。
 
 隔离实例的状态目录可用 `DAILY_HOT_API_SKILL_HOME` 覆盖。`stop` 只会停止带本 skill 启动标记的实例；停止失败时标记会保留，可以重试 `stop`。
 
