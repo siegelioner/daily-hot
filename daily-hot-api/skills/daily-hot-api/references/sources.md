@@ -86,6 +86,7 @@
 
 | source | 名称 | 类型 |
 | --- | --- | --- |
+| `steam` | Steam | 热销榜 |
 | `douban-group` | 豆瓣讨论 | 讨论精选 |
 | `douban-movie` | 豆瓣电影 | 新片榜 |
 | `honkai` | 崩坏3 | 最新动态 |

@@ -4,16 +4,20 @@ description: Fetch real-time trending/hot lists from 60+ Chinese and global plat
 license: MIT
 compatibility: Requires Node.js >= 22.20 and npx; npm registry and hot-list upstream sites must be reachable. First run downloads @ttkit/daily-hot-api (~1 MB) and starts a local service. Tested on Node 22.23.2 and 24.x; the CLI package itself declares >= 24.
 metadata:
-  author: Helti
-  version: "1.1.1"
-  homepage: https://helti.github.io/daily-hot-api/
-  repository: https://github.com/HelTi/daily-hot-api
+  author: Easton
+  version: "1.0.0"
+  homepage: https://gitee.com/lionqiang/daily-hot
+  repository: https://gitee.com/lionqiang/daily-hot
   cli-version: "0.1.5"
 ---
 
 # daily-hot-api
 
 给 agent 使用的每日热榜能力：聚合 60+ 个平台的热榜、支持历史热点检索和只读的 AI 每日简报。底层复用已发布的 npm CLI `@ttkit/daily-hot-api`，在本机按需启动一个隔离服务实例。
+
+当前项目规模：后端已接入 94 个热榜源（`/hot-lists/all` 实时可查），前端展示 81 个平台 / 8 个分类。完整清单见 [references/sources.md](references/sources.md)。
+
+> 来源与致谢：本 skill 基于上游 [HelTi/daily-hot-api](https://github.com/HelTi/daily-hot-api) 改造，底层复用了其 CLI 与服务实现；本项目（gitee: `lionqiang/daily-hot`）在此之上扩展了热榜源并做了本地化适配。各 reference 中的上游技术文档链接均指向 HelTi 官方仓库。
 
 ## 何时使用
 
