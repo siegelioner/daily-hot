@@ -1,0 +1,746 @@
+[
+  {
+    "name": "36kr",
+    "title": "36氪",
+    "type": "热榜",
+    "link": "https://m.36kr.com/hot-list-m",
+    "file": "36kr.source.ts",
+    "migrated": false
+  },
+  {
+    "name": "51cto",
+    "title": "51CTO",
+    "type": "热榜",
+    "link": "https://www.51cto.com/",
+    "file": "51cto.source.ts",
+    "migrated": false
+  },
+  {
+    "name": "52pojie",
+    "title": "吾爱破解",
+    "type": "热榜",
+    "link": "https://www.52pojie.cn/",
+    "file": "52pojie.source.ts",
+    "migrated": false
+  },
+  {
+    "name": "acfun",
+    "title": "AcFun",
+    "type": "排行榜",
+    "link": "https://www.acfun.cn/rank/list/",
+    "file": "acfun.source.ts",
+    "migrated": false
+  },
+  {
+    "name": "aihot",
+    "title": "AIHOT",
+    "type": "AI资讯",
+    "link": "https://aihot.news/all",
+    "file": "aihot.source.ts",
+    "migrated": true
+  },
+  {
+    "name": "arknights",
+    "title": "明日方舟",
+    "type": "官方公告",
+    "link": "https://ak.hypergryph.com/",
+    "file": "arknights.source.ts",
+    "migrated": true
+  },
+  {
+    "name": "baidu",
+    "title": "百度",
+    "type": "热榜",
+    "link": "https://top.baidu.com/board",
+    "file": "baidu.source.ts",
+    "migrated": false
+  },
+  {
+    "name": "bilibili",
+    "title": "哔哩哔哩",
+    "type": "热榜",
+    "link": "https://www.bilibili.com/v/popular/rank/all",
+    "file": "bilibili.source.ts",
+    "migrated": false
+  },
+  {
+    "name": "caixin",
+    "title": "财新网",
+    "type": "排行榜",
+    "link": "https://www.caixin.com/",
+    "file": "caixin.source.ts",
+    "migrated": false
+  },
+  {
+    "name": "cankaoxiaoxi",
+    "title": "参考消息",
+    "type": "热榜",
+    "link": "https://china.cankaoxiaoxi.com/",
+    "file": "cankaoxiaoxi.source.ts",
+    "migrated": true
+  },
+  {
+    "name": "chongbuluo",
+    "title": "虫部落",
+    "type": "热门",
+    "link": "",
+    "file": "chongbuluo.source.ts",
+    "migrated": true
+  },
+  {
+    "name": "cls",
+    "title": "财联社",
+    "type": "头条",
+    "link": "https://www.cls.cn/",
+    "file": "cls.source.ts",
+    "migrated": false
+  },
+  {
+    "name": "coolapk",
+    "title": "酷安",
+    "type": "热榜",
+    "link": "https://www.coolapk.com/",
+    "file": "coolapk.source.ts",
+    "migrated": false
+  },
+  {
+    "name": "csdn",
+    "title": "CSDN",
+    "type": "排行榜",
+    "link": "https://www.csdn.net/",
+    "file": "csdn.source.ts",
+    "migrated": false
+  },
+  {
+    "name": "dgtle",
+    "title": "数字尾巴",
+    "type": "热门文章",
+    "link": "https://www.dgtle.com/",
+    "file": "dgtle.source.ts",
+    "migrated": false
+  },
+  {
+    "name": "dongchedi",
+    "title": "懂车帝",
+    "type": "今日要闻",
+    "link": "https://www.dongchedi.com/",
+    "file": "dongchedi.source.ts",
+    "migrated": true
+  },
+  {
+    "name": "dongqiudi",
+    "title": "懂球帝",
+    "type": "头条",
+    "link": "https://www.dongqiudi.com/",
+    "file": "dongqiudi.source.ts",
+    "migrated": true
+  },
+  {
+    "name": "douban-book",
+    "title": "豆瓣读书",
+    "type": "热门图书",
+    "link": "https://book.douban.com/",
+    "file": "douban-book.source.ts",
+    "migrated": true
+  },
+  {
+    "name": "douban-group",
+    "title": "豆瓣讨论",
+    "type": "讨论精选",
+    "link": "https://www.douban.com/group/explore",
+    "file": "douban-group.source.ts",
+    "migrated": false
+  },
+  {
+    "name": "douban-movie",
+    "title": "豆瓣电影",
+    "type": "新片榜",
+    "link": "https://movie.douban.com/chart",
+    "file": "douban-movie.source.ts",
+    "migrated": false
+  },
+  {
+    "name": "douyin",
+    "title": "抖音",
+    "type": "热榜",
+    "link": "https://www.douyin.com",
+    "file": "douyin.ts",
+    "migrated": false
+  },
+  {
+    "name": "eastmoney",
+    "title": "东方财富",
+    "type": "热点",
+    "link": "",
+    "file": "eastmoney.source.ts",
+    "migrated": false
+  },
+  {
+    "name": "eastmoney-stock",
+    "title": "东方财富热股排行",
+    "type": "财经",
+    "link": "",
+    "file": "eastmoney-stock.source.ts",
+    "migrated": false
+  },
+  {
+    "name": "fastbull",
+    "title": "法布财经",
+    "type": "快讯",
+    "link": "",
+    "file": "fastbull.source.ts",
+    "migrated": true
+  },
+  {
+    "name": "freebuf",
+    "title": "Freebuf",
+    "type": "网络安全",
+    "link": "https://www.freebuf.com/",
+    "file": "freebuf.source.ts",
+    "migrated": true
+  },
+  {
+    "name": "geekpark",
+    "title": "极客公园",
+    "type": "热门文章",
+    "link": "https://www.geekpark.net/",
+    "file": "geekpark.source.ts",
+    "migrated": false
+  },
+  {
+    "name": "gelonghui",
+    "title": "格隆汇",
+    "type": "财经",
+    "link": "https://www.gelonghui.com/",
+    "file": "gelonghui.source.ts",
+    "migrated": false
+  },
+  {
+    "name": "ghxi",
+    "title": "观海看点",
+    "type": "最新",
+    "link": "https://www.ghxi.com/",
+    "file": "ghxi.source.ts",
+    "migrated": true
+  },
+  {
+    "name": "github",
+    "title": "GitHub",
+    "type": "趋势",
+    "link": "https://github.com/trending",
+    "file": "github.source.ts",
+    "migrated": false
+  },
+  {
+    "name": "gp",
+    "title": "和平精英",
+    "type": "官方资讯",
+    "link": "https://gp.qq.com/",
+    "file": "gp.source.ts",
+    "migrated": true
+  },
+  {
+    "name": "guokr",
+    "title": "果壳",
+    "type": "热门文章",
+    "link": "https://www.guokr.com/",
+    "file": "guokr.source.ts",
+    "migrated": false
+  },
+  {
+    "name": "hackernews",
+    "title": "Hacker News",
+    "type": "Popular",
+    "link": "https://news.ycombinator.com/",
+    "file": "hackernews.source.ts",
+    "migrated": false
+  },
+  {
+    "name": "hellogithub",
+    "title": "HelloGitHub",
+    "type": "热门仓库",
+    "link": "https://hellogithub.com/",
+    "file": "hellogithub.source.ts",
+    "migrated": false
+  },
+  {
+    "name": "history",
+    "title": "历史上的今天",
+    "type": "历史",
+    "link": "https://baike.baidu.com/calendar",
+    "file": "history.source.ts",
+    "migrated": false
+  },
+  {
+    "name": "honkai",
+    "title": "崩坏3",
+    "type": "最新动态",
+    "link": "https://www.miyoushe.com/bh3/home/6",
+    "file": "honkai.source.ts",
+    "migrated": false
+  },
+  {
+    "name": "hostloc",
+    "title": "全球主机交流论坛",
+    "type": "最新动态",
+    "link": "https://www.hostloc.com/forum.php",
+    "file": "hostloc.source.ts",
+    "migrated": false
+  },
+  {
+    "name": "hupu",
+    "title": "虎扑",
+    "type": "步行街热帖",
+    "link": "https://bbs.hupu.com/all-gambia",
+    "file": "hupu.source.ts",
+    "migrated": false
+  },
+  {
+    "name": "huxiu",
+    "title": "虎嗅",
+    "type": "24小时",
+    "link": "https://www.huxiu.com/moment/",
+    "file": "huxiu.source.ts",
+    "migrated": false
+  },
+  {
+    "name": "ifanr",
+    "title": "爱范儿",
+    "type": "快讯",
+    "link": "https://www.ifanr.com/digest/",
+    "file": "ifanr.source.ts",
+    "migrated": false
+  },
+  {
+    "name": "ifeng",
+    "title": "凤凰网",
+    "type": "热点资讯",
+    "link": "https://www.ifeng.com/",
+    "file": "ifeng.source.ts",
+    "migrated": true
+  },
+  {
+    "name": "iqiyi",
+    "title": "爱奇艺",
+    "type": "热播榜",
+    "link": "https://www.iqiyi.com/",
+    "file": "iqiyi.source.ts",
+    "migrated": true
+  },
+  {
+    "name": "ithome",
+    "title": "IT之家",
+    "type": "热榜",
+    "link": "https://m.ithome.com/rankm/",
+    "file": "ithome.source.ts",
+    "migrated": false
+  },
+  {
+    "name": "ithome-xijiayi",
+    "title": "IT之家「喜加一」",
+    "type": "最新动态",
+    "link": "https://www.ithome.com/zt/xijiayi",
+    "file": "ithome-xijiayi.source.ts",
+    "migrated": false
+  },
+  {
+    "name": "jd",
+    "title": "京东",
+    "type": "热销总榜",
+    "link": "",
+    "file": "jd.source.ts",
+    "migrated": false
+  },
+  {
+    "name": "jianshu",
+    "title": "简书",
+    "type": "热门推荐",
+    "link": "https://www.jianshu.com/",
+    "file": "jianshu.source.ts",
+    "migrated": false
+  },
+  {
+    "name": "jin10",
+    "title": "金十数据",
+    "type": "推荐榜",
+    "link": "https://www.jin10.com/",
+    "file": "jin10.source.ts",
+    "migrated": false
+  },
+  {
+    "name": "jjwxc",
+    "title": "晋江文学城",
+    "type": "总分榜",
+    "link": "https://www.jjwxc.net/",
+    "file": "jjwxc.source.ts",
+    "migrated": true
+  },
+  {
+    "name": "juejin",
+    "title": "掘金",
+    "type": "热榜",
+    "link": "https://juejin.cn/hot/articles",
+    "file": "juejin.source.ts",
+    "migrated": false
+  },
+  {
+    "name": "kaopu",
+    "title": "靠谱新闻",
+    "type": "资讯",
+    "link": "https://kaopu.news/",
+    "file": "kaopu.source.ts",
+    "migrated": true
+  },
+  {
+    "name": "kuaishou",
+    "title": "快手",
+    "type": "热榜",
+    "link": "https://www.kuaishou.com",
+    "file": "kuaishou.source.ts",
+    "migrated": false
+  },
+  {
+    "name": "linuxdo",
+    "title": "Linux.do",
+    "type": "热门文章",
+    "link": "https://linux.do/hot",
+    "file": "linuxdo.source.ts",
+    "migrated": false
+  },
+  {
+    "name": "lol",
+    "title": "英雄联盟",
+    "type": "更新公告",
+    "link": "https://lol.qq.com/gicp/news/423/2/1334/1.html",
+    "file": "lol.source.ts",
+    "migrated": false
+  },
+  {
+    "name": "miyoushe",
+    "title": "米游社",
+    "type": "最新动态",
+    "link": "https://www.miyoushe.com/",
+    "file": "miyoushe.source.ts",
+    "migrated": false
+  },
+  {
+    "name": "mktnews",
+    "title": "MKTNews",
+    "type": "快讯",
+    "link": "https://mktnews.net/",
+    "file": "mktnews.source.ts",
+    "migrated": true
+  },
+  {
+    "name": "netease-music",
+    "title": "网易云音乐",
+    "type": "热歌榜",
+    "link": "https://music.163.com/",
+    "file": "netease-music.source.ts",
+    "migrated": true
+  },
+  {
+    "name": "netease-news",
+    "title": "网易新闻",
+    "type": "热点榜",
+    "link": "https://m.163.com/hot",
+    "file": "netease-news.source.ts",
+    "migrated": false
+  },
+  {
+    "name": "ngabbs",
+    "title": "NGA",
+    "type": "论坛热帖",
+    "link": "https://ngabbs.com/",
+    "file": "ngabbs.source.ts",
+    "migrated": false
+  },
+  {
+    "name": "nodeseek",
+    "title": "NodeSeek",
+    "type": "最新",
+    "link": "https://www.nodeseek.com/",
+    "file": "nodeseek.source.ts",
+    "migrated": false
+  },
+  {
+    "name": "nowcoder",
+    "title": "牛客",
+    "type": "热搜",
+    "link": "https://www.nowcoder.com/",
+    "file": "nowcoder.source.ts",
+    "migrated": true
+  },
+  {
+    "name": "nytimes",
+    "title": "纽约时报",
+    "type": "新闻",
+    "link": "https://www.nytimes.com/",
+    "file": "nytimes.source.ts",
+    "migrated": false
+  },
+  {
+    "name": "pcbeta",
+    "title": "远景论坛",
+    "type": "Win11",
+    "link": "https://bbs.pcbeta.com/",
+    "file": "pcbeta.source.ts",
+    "migrated": true
+  },
+  {
+    "name": "producthunt",
+    "title": "Product Hunt",
+    "type": "Today",
+    "link": "https://www.producthunt.com/",
+    "file": "producthunt.source.ts",
+    "migrated": false
+  },
+  {
+    "name": "qq-music",
+    "title": "QQ音乐",
+    "type": "热歌榜",
+    "link": "https://y.qq.com/",
+    "file": "qq-music.source.ts",
+    "migrated": true
+  },
+  {
+    "name": "qq-news",
+    "title": "腾讯新闻",
+    "type": "热点榜",
+    "link": "https://news.qq.com/",
+    "file": "qq-news.source.ts",
+    "migrated": false
+  },
+  {
+    "name": "qqvideo",
+    "title": "腾讯视频",
+    "type": "热搜榜",
+    "link": "https://v.qq.com/",
+    "file": "qqvideo.source.ts",
+    "migrated": true
+  },
+  {
+    "name": "quark",
+    "title": "夸克",
+    "type": "今日热点",
+    "link": "https://123.quark.cn/",
+    "file": "quark.source.ts",
+    "migrated": true
+  },
+  {
+    "name": "sina",
+    "title": "新浪网",
+    "type": "热榜",
+    "link": "https://sinanews.sina.cn/",
+    "file": "sina.source.ts",
+    "migrated": false
+  },
+  {
+    "name": "sina-news",
+    "title": "新浪新闻",
+    "type": "榜单",
+    "link": "https://sinanews.sina.cn/",
+    "file": "sina-news.source.ts",
+    "migrated": false
+  },
+  {
+    "name": "smzdm",
+    "title": "什么值得买",
+    "type": "热门榜",
+    "link": "https://www.smzdm.com/top/",
+    "file": "smzdm.source.ts",
+    "migrated": false
+  },
+  {
+    "name": "solidot",
+    "title": "Solidot",
+    "type": "科技",
+    "link": "https://solidot.org",
+    "file": "solidot.source.ts",
+    "migrated": true
+  },
+  {
+    "name": "sputniknewscn",
+    "title": "卫星通讯社",
+    "type": "最新",
+    "link": "https://sputniknews.cn/",
+    "file": "sputniknewscn.source.ts",
+    "migrated": true
+  },
+  {
+    "name": "sspai",
+    "title": "少数派",
+    "type": "热榜",
+    "link": "https://sspai.com/",
+    "file": "sspai.source.ts",
+    "migrated": false
+  },
+  {
+    "name": "starrail",
+    "title": "崩坏：星穹铁道",
+    "type": "最新动态",
+    "link": "https://www.miyoushe.com/sr/home/53",
+    "file": "starrail.source.ts",
+    "migrated": false
+  },
+  {
+    "name": "taobao",
+    "title": "淘宝",
+    "type": "首页好货",
+    "link": "",
+    "file": "taobao.source.ts",
+    "migrated": false
+  },
+  {
+    "name": "thepaper",
+    "title": "澎湃新闻",
+    "type": "热榜",
+    "link": "https://www.thepaper.cn/",
+    "file": "thepaper.source.ts",
+    "migrated": false
+  },
+  {
+    "name": "tieba",
+    "title": "百度贴吧",
+    "type": "热议榜",
+    "link": "https://tieba.baidu.com/hottopic/browse/topicList",
+    "file": "tieba.source.ts",
+    "migrated": false
+  },
+  {
+    "name": "tonghuashun",
+    "title": "同花顺财经",
+    "type": "财经",
+    "link": "https://www.10jqka.com.cn/",
+    "file": "tonghuashun.source.ts",
+    "migrated": false
+  },
+  {
+    "name": "toutiao",
+    "title": "今日头条",
+    "type": "热榜",
+    "link": "https://www.toutiao.com/",
+    "file": "toutiao.source.ts",
+    "migrated": false
+  },
+  {
+    "name": "v2ex",
+    "title": "V2EX",
+    "type": "主题榜",
+    "link": "https://www.v2ex.com/",
+    "file": "v2ex.source.ts",
+    "migrated": false
+  },
+  {
+    "name": "wallstreet",
+    "title": "华尔街见闻",
+    "type": "热门文章",
+    "link": "https://wallstreetcn.com/",
+    "file": "wallstreet.source.ts",
+    "migrated": false
+  },
+  {
+    "name": "weatheralarm",
+    "title": "中央气象台",
+    "type": "气象预警",
+    "link": "http://nmc.cn/publish/alarm.html",
+    "file": "weatheralarm.source.ts",
+    "migrated": false
+  },
+  {
+    "name": "weibo",
+    "title": "微博",
+    "type": "热搜榜",
+    "link": "https://s.weibo.com/top/summary/",
+    "file": "weibo.source.ts",
+    "migrated": false
+  },
+  {
+    "name": "weread",
+    "title": "微信读书",
+    "type": "排行榜",
+    "link": "https://weread.qq.com/",
+    "file": "weread.source.ts",
+    "migrated": false
+  },
+  {
+    "name": "woshipm",
+    "title": "人人都是产品经理",
+    "type": "热榜",
+    "link": "https://www.woshipm.com/",
+    "file": "woshipm.source.ts",
+    "migrated": true
+  },
+  {
+    "name": "xinyu",
+    "title": "芯语",
+    "type": "最新",
+    "link": "",
+    "file": "xinyu.source.ts",
+    "migrated": false
+  },
+  {
+    "name": "xueqiu",
+    "title": "雪球",
+    "type": "热门股票",
+    "link": "https://xueqiu.com/",
+    "file": "xueqiu.source.ts",
+    "migrated": true
+  },
+  {
+    "name": "yicai",
+    "title": "第一财经",
+    "type": "头条",
+    "link": "https://www.yicai.com/",
+    "file": "yicai.source.ts",
+    "migrated": false
+  },
+  {
+    "name": "yjwujian",
+    "title": "永劫无间",
+    "type": "官方资讯",
+    "link": "https://www.yjwujian.cn/",
+    "file": "yjwujian.source.ts",
+    "migrated": true
+  },
+  {
+    "name": "yystv",
+    "title": "游研社",
+    "type": "全部文章",
+    "link": "https://www.yystv.cn/docs",
+    "file": "yystv.source.ts",
+    "migrated": false
+  },
+  {
+    "name": "zaobao",
+    "title": "联合早报",
+    "type": "热榜",
+    "link": "https://www.zaobao.com",
+    "file": "zaobao.source.ts",
+    "migrated": true
+  },
+  {
+    "name": "zhihu",
+    "title": "知乎",
+    "type": "",
+    "link": "https://www.zhihu.com/hot",
+    "file": "zhihu.source.ts",
+    "migrated": false
+  },
+  {
+    "name": "zhihu-daily",
+    "title": "知乎日报",
+    "type": "推荐榜",
+    "link": "https://daily.zhihu.com/",
+    "file": "zhihu-daily.source.ts",
+    "migrated": false
+  },
+  {
+    "name": "zzz",
+    "title": "绝区零",
+    "type": "官方公告",
+    "link": "https://www.miyoushe.com/zz/",
+    "file": "zzz.source.ts",
+    "migrated": true
+  }
+]
