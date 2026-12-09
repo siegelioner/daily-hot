@@ -26,6 +26,7 @@ import { motion } from 'motion/react'
 import NumberFlow from '@number-flow/react'
 import { useMemo } from 'react'
 
+import PlatformIcon from '@/components/PlatformIcon'
 import { Sortable, SortableItem, SortableItemHandle } from '@/components/Sortable'
 import { getCategoryValues, getOrderedCategories, HOT_CATEGORY_LIST, HOT_ITEMS } from '@/config/hot-list'
 import { useAppStore } from '@/store/useAppStore'
@@ -164,13 +165,7 @@ export default function HotSettings() {
                               <SortableItemHandle className="text-muted-foreground shrink-0">
                                 <Grip width={16} />
                               </SortableItemHandle>
-                              <img
-                                alt={raw.label}
-                                className="rounded-md shrink-0"
-                                height={16}
-                                src={`/images/${value}.svg`}
-                                width={16}
-                              />
+                              <PlatformIcon label={raw.label} size={16} value={value} />
                               <Label className="flex-1 text-xs truncate">{raw.label}</Label>
                               <Button
                                 isIconOnly
@@ -287,13 +282,7 @@ export default function HotSettings() {
                                     <SortableItemHandle className="text-muted-foreground shrink-0">
                                       <Grip width={16} />
                                     </SortableItemHandle>
-                                    <img
-                                      alt={raw.label}
-                                      className="rounded-md shrink-0"
-                                      height={16}
-                                      src={`/images/${value}.svg`}
-                                      width={16}
-                                    />
+                                    <PlatformIcon label={raw.label} size={16} value={value} />
                                     <Label className="flex-1 text-xs truncate">{raw.label}</Label>
                                   </div>
                                   {/* 星标与勾选框成组靠右对齐 */}

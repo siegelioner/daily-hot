@@ -16,6 +16,7 @@ import { useEffect, useRef, useState } from 'react'
 import HotListVirtual from './HotListVirtual'
 
 import BlurFade from '@/components/BlurFade'
+import PlatformIcon from '@/components/PlatformIcon'
 import SkeletonCard from '@/components/SkeletonCard'
 import { CLIENT_COOLDOWN_SECONDS, RESPONSE } from '@/config/response'
 import { FatalRequestError, useRequest } from '@/hooks/use-request'
@@ -164,13 +165,7 @@ function HotCard({ value, label, tip, prefix, suffix }: HotListConfig) {
     <Card ref={ref} className="p-0 gap-0">
       <Card.Header className="flex justify-between items-center flex-row p-3">
         <div className="flex items-center gap-2">
-          <img
-            alt={`${label}${tip}`}
-            className="rounded-md shrink-0"
-            height={24}
-            src={`/images/${value}.svg`}
-            width={24}
-          />
+          <PlatformIcon label={label} size={24} value={value} />
           <Label className="font-bold">{label}</Label>
         </div>
         <motion.div
