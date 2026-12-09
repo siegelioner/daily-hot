@@ -3,22 +3,22 @@ name: daily-hot-api
 description: Fetch real-time trending/hot lists from 60+ Chinese and global platforms (Weibo 微博热搜, Zhihu 知乎热榜, Bilibili, Baidu, Douyin 抖音, Toutiao, Hacker News, GitHub, 财联社, 同花顺, etc.), search saved hot-item history, and read AI daily briefs through a local or self-hosted daily-hot-api service. Use when the user asks about 热搜/热榜/今日热点/舆情/趋势/榜单, what is trending on a Chinese platform, wants a cross-platform digest, or asks for a daily brief. Do not use for fetching full article text, scraping arbitrary URLs, or general web news without a hot-list source.
 license: MIT
 agent_created: true
-compatibility: Requires Node.js >= 22.20 and npx; npm registry and hot-list upstream sites must be reachable. First run downloads @ttkit/daily-hot-api (~1 MB) and starts a local service. Tested on Node 22.23.2 and 24.x; the CLI package itself declares >= 24.
+compatibility: Requires Node.js >= 22.20 and npx; npm registry and hot-list upstream sites must be reachable. First run downloads @qiangdx/daily-hot-api (~1 MB) and starts a local service. Tested on Node 22.23.2 and 24.x; the CLI package itself declares >= 24.
 metadata:
   author: Easton
   version: "1.0.0"
   homepage: https://gitee.com/lionqiang/daily-hot
   repository: https://gitee.com/lionqiang/daily-hot
-  cli-version: "0.1.5"
+  cli-version: "1.0.0"
 ---
 
 # daily-hot-api
 
-给 agent 使用的每日热榜能力：聚合 60+ 个平台的热榜、支持历史热点检索和只读的 AI 每日简报。底层复用已发布的 npm CLI `@ttkit/daily-hot-api`，在本机按需启动一个隔离服务实例。
+给 agent 使用的每日热榜能力：聚合 94 个平台的热榜、支持历史热点检索和只读的 AI 每日简报。底层复用已发布的 npm CLI `@qiangdx/daily-hot-api`，在本机按需启动一个隔离服务实例。
 
 当前项目规模：后端已接入 94 个热榜源（`/hot-lists/all` 实时可查），前端展示 81 个平台 / 8 个分类。完整清单见 [references/sources.md](references/sources.md)。
 
-> 来源与致谢：本 skill 基于上游 [HelTi/daily-hot-api](https://github.com/HelTi/daily-hot-api) 改造，底层复用了其 CLI 与服务实现；本项目（gitee: `lionqiang/daily-hot`）在此之上扩展了热榜源并做了本地化适配。各 reference 中的上游技术文档链接均指向 HelTi 官方仓库。
+> 来源与致谢：本 skill 基于上游 [HelTi/daily-hot-api](https://github.com/HelTi/daily-hot-api)（MIT）改造，底层复用其 CLI 与服务实现；二开版本以 `@qiangdx/daily-hot-api` 发布到 npm，代码仓库为 [siegelioner/daily-hot](https://github.com/siegelioner/daily-hot)（Gitee 镜像 `lionqiang/daily-hot`），在此之上扩展了热榜源并做了本地化适配。各 reference 中的上游技术文档链接均指向 HelTi 官方仓库。
 
 ## 何时使用
 

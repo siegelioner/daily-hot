@@ -311,6 +311,10 @@ async function startIsolatedService() {
   const port = await choosePort();
   await writeSkillConfig(paths, port);
 
+  // 先用“允许代理”的方式跑一次 --version，确保 npx 已经把包下载到本地缓存；
+  // 之后启动服务时再清代理，避免首次下载因失去代理而失败。
+  await runCli(['--version'], { timeoutMs: 60_000, tolerateFailure: true });
+
   const result = await runCli(
     [
       'start',
@@ -322,7 +326,7 @@ async function startIsolatedService() {
       '--port',
       String(port),
     ],
-    { timeoutMs: START_TIMEOUT_MS, tolerateFailure: true },
+    { timeoutMs: START_TIMEOUT_MS, tolerateFailure: true, stripProxy: true },
   );
 
   if (result.code !== 0) {

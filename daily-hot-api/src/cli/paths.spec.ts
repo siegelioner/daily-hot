@@ -40,7 +40,7 @@ describe('paths', () => {
     const packageJson = JSON.parse(
       readFileSync(join(root, 'package.json'), 'utf8'),
     ) as { name: string; bin: Record<string, string> };
-    expect(packageJson.name).toBe('@ttkit/daily-hot-api');
+    expect(packageJson.name).toBe('@qiangdx/daily-hot-api');
     expect(getBinPath()).toBe(join(root, packageJson.bin['daily-hot-api']));
   });
 

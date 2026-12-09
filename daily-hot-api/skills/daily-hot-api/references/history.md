@@ -21,7 +21,7 @@ node scripts/daily-hot.mjs doctor --base-url http://127.0.0.1:6689
 ```bash
 # 任意目录
 mkdir -p ~/daily-hot-api-run && cd ~/daily-hot-api-run
-cp "$(npm root -g)/@ttkit/daily-hot-api/.env.example" .env
+cp "$(npm root -g)/@qiangdx/daily-hot-api/.env.example" .env
 # 编辑 .env：MONGODB_URI=mongodb://127.0.0.1:27017/daily-hot-api
 daily-hot-api start -d
 ```

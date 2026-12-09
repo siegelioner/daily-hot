@@ -6,13 +6,13 @@
 
 | 决策 | 原因 |
 | --- | --- |
-| 单 skill，放在主仓 `skills/` | 一个连贯工具一个 skill；`npx skills add HelTi/daily-hot-api` 可直接发现，无需额外仓库 |
-| L1 CLI 包装 | 复用已发布的 `@ttkit/daily-hot-api`，确定性执行、无需把 NestJS 逻辑搬进 skill |
+| 单 skill，放在主仓 `skills/` | 一个连贯工具一个 skill；`npx skills add siegelioner/daily-hot` 可直接发现，无需额外仓库 |
+| L1 CLI 包装 | 复用已发布的 `@qiangdx/daily-hot-api`，确定性执行、无需把 NestJS 逻辑搬进 skill |
 | 不修改业务代码 | skill 只新增文件；不引入 `HOST`、不调整 `engines`，保持现有发布流程不变 |
 | 自动实例最小配置 | 当前服务监听 `0.0.0.0`，最小配置无 AI Key/无 Mongo，暴露面仅公开热榜数据 |
 | 默认缓存、默认 10 条、desc 截断 | 控制上下文体积与上游压力 |
 | 只读简报 | 生成消耗 AI 配额，必须由用户显式发起 |
-| CLI 固定版本 | 供应链安全与可复现：`npx --yes @ttkit/daily-hot-api@0.1.5`，禁止 `@latest`。CLI 子进程跑在 `os.tmpdir()`，不继承 cwd——否则 cwd 所在项目能提供同名 bin 时 npx 会无视版本号 |
+| CLI 固定版本 | 供应链安全与可复现：`npx --yes @qiangdx/daily-hot-api@0.1.5`，禁止 `@latest`。CLI 子进程跑在 `os.tmpdir()`，不继承 cwd——否则 cwd 所在项目能提供同名 bin 时 npx 会无视版本号 |
 
 已知限制：
 
@@ -120,7 +120,7 @@ node evals/daily-hot-api/run-trigger-eval.mjs --provider codex --runs 1
 3. `npx -y skills@1.7.4 add . --list` 确认发现
 4. 干净环境功能验证（Node 22.20 与 24 各一次）：
    `doctor` → `ensure` → `hot zhihu --limit 5` → `sources` → `stop`
-5. `npx skills add HelTi/daily-hot-api --skill daily-hot-api -g -a claude-code -y` 安装验证
+5. `npx skills add siegelioner/daily-hot --skill daily-hot-api -g -a claude-code -y` 安装验证
 6. 更新 README / docs / AGENTS；发 `skill-vX.Y.Z` tag
 7. GitHub Release 写安装命令与兼容版本
 8. 发布后从干净环境安装几次触发 skills.sh 收录（无提交入口，靠遥测）

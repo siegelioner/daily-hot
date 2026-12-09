@@ -25,7 +25,7 @@ node scripts/daily-hot.mjs sources --base-url https://hot.example.com
 ```bash
 # 准备配置（需要 Node >= 22.20，CLI 包声明 >=24）
 mkdir -p ~/daily-hot-api-run && cd ~/daily-hot-api-run
-cp "$(npm root -g)/@ttkit/daily-hot-api/.env.example" .env 2>/dev/null || \
+cp "$(npm root -g)/@qiangdx/daily-hot-api/.env.example" .env 2>/dev/null || \
   curl -fsSL https://raw.githubusercontent.com/HelTi/daily-hot-api/main/.env.example -o .env
 
 # 至少配置 PORT、MONGODB_URI；需要简报时再加 AI Key
@@ -35,7 +35,7 @@ daily-hot-api start -d
 curl http://127.0.0.1:6689/health
 ```
 
-如果不想全局安装，可用 `npx @ttkit/daily-hot-api start -d`（注意 npx 参数形式，长期使用建议全局安装）。
+如果不想全局安装，可用 `npx @qiangdx/daily-hot-api start -d`（注意 npx 参数形式，长期使用建议全局安装）。
 
 ## 用 Docker 部署
 

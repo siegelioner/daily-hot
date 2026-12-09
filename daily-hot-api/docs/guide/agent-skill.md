@@ -24,19 +24,19 @@
 
 ```bash
 # 安装到当前项目（默认）
-npx skills add HelTi/daily-hot-api --skill daily-hot-api
+npx skills add siegelioner/daily-hot --skill daily-hot-api
 
 # 安装到用户级，所有项目可用
-npx skills add HelTi/daily-hot-api --skill daily-hot-api -g
+npx skills add siegelioner/daily-hot --skill daily-hot-api -g
 
 # 只装到指定 agent，非交互
-npx skills add HelTi/daily-hot-api --skill daily-hot-api -g -a claude-code -y
+npx skills add siegelioner/daily-hot --skill daily-hot-api -g -a claude-code -y
 ```
 
 查看仓库里有哪些 skill：
 
 ```bash
-npx skills add HelTi/daily-hot-api --list
+npx skills add siegelioner/daily-hot --list
 ```
 
 安装后，agent 会自动加载该 skill 的 `name` 和 `description`，在相关任务中触发。

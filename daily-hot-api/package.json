@@ -1,16 +1,16 @@
 {
-  "name": "@ttkit/daily-hot-api",
-  "version": "0.1.5",
-  "description": "一个基于 NestJS 的每日热榜聚合 API 服务，支持多个平台的热榜数据获取，支持本地部署、pm2部署、docker部署，并提供可全局安装的 CLI 启动/停止热点服务。",
-  "author": "Helti",
+  "name": "@qiangdx/daily-hot-api",
+  "version": "1.0.0",
+  "description": "基于 NestJS 的每日热榜聚合 API，内置 94 个中文与全球热榜源，支持 Redis 缓存、MongoDB 历史存储、AI 每日简报，并提供可全局安装的 CLI 与 Agent Skill。基于 HelTi/daily-hot-api 二开。",
+  "author": "Easton <qiangdongxiao@qq.com>",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/HelTi/daily-hot-api.git"
+    "url": "git+https://github.com/siegelioner/daily-hot.git"
   },
-  "homepage": "https://helti.github.io/daily-hot-api/",
+  "homepage": "https://github.com/siegelioner/daily-hot",
   "bugs": {
-    "url": "https://github.com/HelTi/daily-hot-api/issues"
+    "url": "https://github.com/siegelioner/daily-hot/issues"
   },
   "keywords": [
     "daily-hot",
