@@ -3,8 +3,11 @@
  *
  * 策略（对应 references/ 里的“版本策略”）：
  *   1. DAILY_HOT_API_CLI 指定的命令优先（测试/特殊安装路径用）；
- *   2. PATH 里已有 daily-hot-api 且版本 >= CLI_PIN 时直接使用（本地优先）；
- *   3. 否则用 `npx --yes @ttkit/daily-hot-api@<CLI_PIN>`，禁用 @latest。
+ *   2. 否则用 `npx --yes @qiangdx/daily-hot-api@<CLI_PIN>`，禁用 @latest。
+ *
+ * 不再优先使用 PATH 中的全局 daily-hot-api：本项目与上游包共用同一个 bin 名，
+ * 若使用者的机器上装过官方 @ttkit/daily-hot-api，会被误命中而拿不到新增的热榜源。
+ * 需要指定别的实例时用 DAILY_HOT_API_CLI 或 DAILY_HOT_API_BASE_URL。
  *
  * 不引入第三方依赖，Node 22.20+ 可直接运行。
  */
@@ -18,8 +21,8 @@ import {
   prerequisiteError,
 } from './errors.mjs';
 
-export const CLI_PKG = '@ttkit/daily-hot-api';
-export const CLI_PIN = '0.1.5';
+export const CLI_PKG = '@qiangdx/daily-hot-api';
+export const CLI_PIN = '1.0.0';
 export const MIN_NODE_VERSION = '22.20.0';
 
 const IS_WINDOWS = process.platform === 'win32';
@@ -31,8 +34,8 @@ const DEFAULT_TIMEOUT_MS = 120_000;
  * 不能继承当前 cwd：npx 看到 cwd 所在项目能提供同名 bin 时（package.json
  * 声明了 `daily-hot-api`，或存在 node_modules/.bin/daily-hot-api），会直接
  * 跑那个命令而无视 `@<version>`，CLI_PIN 就被静默绕过——实测在
- * daily-hot-api 仓库里 `npx --yes @ttkit/daily-hot-api@0.1.5 --version`
- * 会输出全局的 0.1.2。中立目录同时避免 CLI 读到用户 cwd 的 .env。
+ * daily-hot-api 仓库里 `npx --yes @qiangdx/daily-hot-api@1.0.0 --version`
+ * 会输出全局的旧版本。中立目录同时避免 CLI 读到用户 cwd 的 .env。
  */
 function neutralCwd() {
   return os.tmpdir();
@@ -99,11 +102,37 @@ function quoteWindowsArg(value) {
   return `"${text.replace(/"/g, '""')}"`;
 }
 
+const PROXY_KEYS = [
+  'HTTP_PROXY',
+  'HTTPS_PROXY',
+  'http_proxy',
+  'https_proxy',
+  'ALL_PROXY',
+  'all_proxy',
+];
+
+/**
+ * 构造子进程环境变量。
+ *
+ * stripProxy 只用于“启动后端服务”这一步：后端用 axios 抓取热榜，如果继承本机
+ * HTTP 代理，请求会被代理拦截，表现为所有热榜源都取不到数据（start.sh 里同样
+ * 做了 unset）。不要给 npx 首次下载开这个开关，否则拉包会失去代理而失败。
+ */
+function buildChildEnv(extra, stripProxy) {
+  const env = { ...process.env };
+  if (stripProxy) {
+    for (const key of PROXY_KEYS) delete env[key];
+    env.NO_PROXY = '127.0.0.1,localhost';
+    env.no_proxy = '127.0.0.1,localhost';
+  }
+  return { ...env, ...extra };
+}
+
 /**
  * 执行一个命令并收集输出。
  * @param {string} command
  * @param {string[]} args
- * @param {{timeoutMs?: number, env?: Record<string,string>, cwd?: string}} [options]
+ * @param {{timeoutMs?: number, env?: Record<string,string>, cwd?: string, stripProxy?: boolean}} [options]
  * @returns {Promise<{code: number, stdout: string, stderr: string}>}
  */
 export function runCommand(command, args = [], options = {}) {
@@ -115,7 +144,7 @@ export function runCommand(command, args = [], options = {}) {
     try {
       child = spawn(command, spawnArgs, {
         cwd: options.cwd ?? neutralCwd(),
-        env: { ...process.env, ...options.env },
+        env: buildChildEnv(options.env, options.stripProxy),
         stdio: ['ignore', 'pipe', 'pipe'],
         shell: IS_WINDOWS,
         windowsHide: true,
@@ -174,22 +203,9 @@ export function runCommand(command, args = [], options = {}) {
   });
 }
 
-async function probeGlobalCli() {
-  try {
-    const result = await runCommand('daily-hot-api', ['--version'], {
-      timeoutMs: 10_000,
-    });
-    if (result.code !== 0) return null;
-    const version = parseVersion(result.stdout)?.raw ?? null;
-    return version ? { version } : null;
-  } catch {
-    return null;
-  }
-}
-
 /**
  * 只探测，不触发 npx 下载。doctor / status 用。
- * @returns {Promise<{kind: 'env'|'global'|'npx', command: string, prefixArgs: string[], version: string|null, globalVersion: string|null, note: string}>}
+ * @returns {Promise<{kind: 'env'|'npx', command: string, prefixArgs: string[], version: string|null, note: string}>}
  */
 /** 仅测试用：清掉 detectCli 的进程内缓存。 */
 export function clearCliCache() {
@@ -212,20 +228,7 @@ async function probeCli() {
       command: override,
       prefixArgs: [],
       version: null,
-      globalVersion: null,
       note: '使用 DAILY_HOT_API_CLI 指定的命令。',
-    };
-  }
-
-  const globalCli = await probeGlobalCli();
-  if (globalCli && compareVersions(globalCli.version, CLI_PIN) >= 0) {
-    return {
-      kind: 'global',
-      command: 'daily-hot-api',
-      prefixArgs: [],
-      version: globalCli.version,
-      globalVersion: globalCli.version,
-      note: '使用 PATH 中的全局 daily-hot-api。',
     };
   }
 
@@ -234,11 +237,7 @@ async function probeCli() {
     command: 'npx',
     prefixArgs: ['--yes', `${CLI_PKG}@${CLI_PIN}`],
     version: CLI_PIN,
-    globalVersion: globalCli?.version ?? null,
-    note:
-      globalCli && compareVersions(globalCli.version, CLI_PIN) < 0
-        ? `PATH 中的 daily-hot-api 版本 ${globalCli.version} 低于 ${CLI_PIN}，回退到固定版本的 npx。`
-        : `未找到全局 daily-hot-api，首次运行会通过 npx 下载 ${CLI_PKG}@${CLI_PIN}（约 1 MB）。`,
+    note: `未指定 DAILY_HOT_API_CLI，使用固定版本的 npx：首次运行会下载 ${CLI_PKG}@${CLI_PIN}（约 1 MB）。`,
   };
 }
 

@@ -16,6 +16,7 @@ import { useEffect, useRef, useState } from 'react'
 import HotListVirtual from './HotListVirtual'
 
 import BlurFade from '@/components/BlurFade'
+import PlatformIcon from '@/components/PlatformIcon'
 import SkeletonCard from '@/components/SkeletonCard'
 import { CLIENT_COOLDOWN_SECONDS, RESPONSE } from '@/config/response'
 import { FatalRequestError, useRequest } from '@/hooks/use-request'

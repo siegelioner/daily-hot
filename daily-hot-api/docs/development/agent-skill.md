@@ -6,13 +6,13 @@
 
 | 决策 | 原因 |
 | --- | --- |
-| 单 skill，放在主仓 `skills/` | 一个连贯工具一个 skill；`npx skills add HelTi/daily-hot-api` 可直接发现，无需额外仓库 |
-| L1 CLI 包装 | 复用已发布的 `@ttkit/daily-hot-api`，确定性执行、无需把 NestJS 逻辑搬进 skill |
+| 单 skill，放在主仓 `skills/` | 一个连贯工具一个 skill；`npx skills add siegelioner/daily-hot` 可直接发现，无需额外仓库 |
+| L1 CLI 包装 | 复用已发布的 `@qiangdx/daily-hot-api`，确定性执行、无需把 NestJS 逻辑搬进 skill |
 | 不修改业务代码 | skill 只新增文件；不引入 `HOST`、不调整 `engines`，保持现有发布流程不变 |
 | 自动实例最小配置 | 当前服务监听 `0.0.0.0`，最小配置无 AI Key/无 Mongo，暴露面仅公开热榜数据 |
 | 默认缓存、默认 10 条、desc 截断 | 控制上下文体积与上游压力 |
 | 只读简报 | 生成消耗 AI 配额，必须由用户显式发起 |
-| CLI 固定版本 | 供应链安全与可复现：`npx --yes @ttkit/daily-hot-api@0.1.5`，禁止 `@latest`。CLI 子进程跑在 `os.tmpdir()`，不继承 cwd——否则 cwd 所在项目能提供同名 bin 时 npx 会无视版本号 |
+| CLI 固定版本 | 供应链安全与可复现：`npx --yes @qiangdx/daily-hot-api@0.1.5`，禁止 `@latest`。CLI 子进程跑在 `os.tmpdir()`，不继承 cwd——否则 cwd 所在项目能提供同名 bin 时 npx 会无视版本号 |
 
 已知限制：
 
@@ -46,6 +46,8 @@ SKILL.md 只保留高频步骤和硬规则；详细接口、来源、排障放 `
 
 解析顺序：`--base-url`/`DAILY_HOT_API_BASE_URL` → skill 状态目录 → 默认 6689 → 自动启动。
 
+- 自动启动的实例首选端口 16689（`DAILY_HOT_API_SKILL_PORT` 可覆盖），避开用户常用的 6689；被占用时自动换空闲端口。
+
 - 自动启动状态目录：`DAILY_HOT_API_SKILL_HOME`，默认 `~/.daily-hot-api-skill`。
 - 配置 `skill.env`：随机/默认端口、`BRIEF_ENABLED=false`、`SCHEDULER_AUTO_START=false`、`MONGODB_URI` 指向不可达地址（避免误连用户 Mongo）。
 - 启动标记：`.started-by-skill`；`stop` 只处理带标记的实例。
@@ -69,7 +71,7 @@ SKILL.md 只保留高频步骤和硬规则；详细接口、来源、排障放 `
 | 版本位 | 位置 | 规则 |
 | --- | --- | --- |
 | skill 版本 | `SKILL.md` → `metadata.version` | 独立 semver，首发 `1.0.0`；功能变更 minor，文案/描述 patch |
-| CLI 兼容版本 | `scripts/lib/cli.mjs` → `CLI_PIN`、`metadata.cli-version` | 最低兼容版本：本地 CLI >= 该版本时复用，否则 npx 使用该精确版本；升级前先跑功能矩阵 |
+| CLI 兼容版本 | `scripts/cli.mjs` → `CLI_PIN`、`metadata.cli-version` | 最低兼容版本：本地 CLI >= 该版本时复用，否则 npx 使用该精确版本；升级前先跑功能矩阵 |
 | 发布 tag | `skill-vX.Y.Z` | 与 npm 的 `v0.1.x` 区分 |
 
 CLI 发版后 1 周内：更新 `CLI_PIN` → 跑 `node --test test/skill/*.test.mjs` + 本地生命周期验证 → 更新 references 中受影响的行为 → 发 skill patch。CI 会对比 pin 与 npm 最新版并输出 warning（不失败）。
@@ -120,7 +122,7 @@ node evals/daily-hot-api/run-trigger-eval.mjs --provider codex --runs 1
 3. `npx -y skills@1.7.4 add . --list` 确认发现
 4. 干净环境功能验证（Node 22.20 与 24 各一次）：
    `doctor` → `ensure` → `hot zhihu --limit 5` → `sources` → `stop`
-5. `npx skills add HelTi/daily-hot-api --skill daily-hot-api -g -a claude-code -y` 安装验证
+5. `npx skills add siegelioner/daily-hot --skill daily-hot-api -g -a claude-code -y` 安装验证
 6. 更新 README / docs / AGENTS；发 `skill-vX.Y.Z` tag
 7. GitHub Release 写安装命令与兼容版本
 8. 发布后从干净环境安装几次触发 skills.sh 收录（无提交入口，靠遥测）

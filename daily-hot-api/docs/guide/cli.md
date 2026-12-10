@@ -1,6 +1,6 @@
 # 命令行工具（CLI）
 
-npm 包 `@ttkit/daily-hot-api` 提供一个命令名为 `daily-hot-api` 的 CLI，可以在任意目录启动热点聚合服务，并用命令停止、重启、查看状态和日志。适合本机开发、单机部署和快速验证；生产部署仍推荐 [PM2](/operations/pm2) 或 [Docker](/operations/docker)（注意调度器是进程内实现，多实例部署需先解决调度与锁问题）。
+npm 包 `@qiangdx/daily-hot-api` 提供一个命令名为 `daily-hot-api` 的 CLI，可以在任意目录启动热点聚合服务，并用命令停止、重启、查看状态和日志。适合本机开发、单机部署和快速验证；生产部署仍推荐 [PM2](/operations/pm2) 或 [Docker](/operations/docker)（注意调度器是进程内实现，多实例部署需先解决调度与锁问题）。
 
 ## 环境要求
 
@@ -9,11 +9,11 @@ npm 包 `@ttkit/daily-hot-api` 提供一个命令名为 `daily-hot-api` 的 CLI�
 
 ## 安装
 
-包已发布到 npm：**包名 `@ttkit/daily-hot-api`，命令名 `daily-hot-api`**。
+包已发布到 npm：**包名 `@qiangdx/daily-hot-api`，命令名 `daily-hot-api`**。
 
 ```bash
 # 全局安装（推荐，之后可直接运行 daily-hot-api）
-npm install -g @ttkit/daily-hot-api
+npm install -g @qiangdx/daily-hot-api
 
 # 检查安装
 daily-hot-api --version
@@ -23,7 +23,7 @@ daily-hot-api --help
 不想全局安装时可以用 `npx`：
 
 ```bash
-npx @ttkit/daily-hot-api --help
+npx @qiangdx/daily-hot-api --help
 ```
 
 ::: tip
@@ -43,7 +43,7 @@ CLI 会按下面的顺序读取 `.env` 配置文件，先找到哪个就用哪�
 
 ```bash
 mkdir -p ~/daily-hot-api-run && cd ~/daily-hot-api-run
-cp "$(npm root -g)/@ttkit/daily-hot-api/.env.example" .env
+cp "$(npm root -g)/@qiangdx/daily-hot-api/.env.example" .env
 # 按需修改 .env 中的 MONGODB_URI、REDIS_HOST、PORT 等
 ```
 
@@ -292,13 +292,13 @@ npm version patch|minor|major --no-git-tag-version
 
 仓库提供 `.github/workflows/publish.yml`，通过 GitHub Actions OIDC 发布，npm 会自动生成 provenance，不需要保存 `NPM_TOKEN`。
 
-在包的设置页 [Trusted Publisher](https://www.npmjs.com/package/@ttkit/daily-hot-api/access) 按下面填写：
+在包的设置页 [Trusted Publisher](https://www.npmjs.com/package/@qiangdx/daily-hot-api/access) 按下面填写：
 
 | 字段 | 值 |
 | --- | --- |
 | Publisher | GitHub Actions |
 | Label | 可留空，或填 `release` |
-| Organization or user | `HelTi` |
+| Organization or user | `qiangdx` |
 | Repository | `daily-hot-api` |
 | Workflow filename | `publish.yml` |
 | Environment name | 留空 |
@@ -324,13 +324,13 @@ npm publish --access public
 `prepublishOnly` 会自动执行 `npm run build`；`publishConfig.access` 为 `public`，`publishConfig.registry` 指向 `https://registry.npmjs.org/`，因此即使本机 registry 配置为镜像（例如 npmmirror），`npm publish` 也会发布到 npmjs。配置 Trusted Publisher 后仍然可以用 token 手动发布。
 
 ::: tip 为什么用 @ttkit scope
-非 scoped 的 `daily-hot-api` 与 npm 上已有的 `dailyhotapi` 太相似，npm 不允许注册；因此使用 `@ttkit/daily-hot-api`，而终端命令保持 `daily-hot-api`。如果 npm 将新版本放入 staged 队列，需要维护者在 npmjs.com 的 **Staged Packages** 页面用 2FA 审批后版本才会真正可安装。
+非 scoped 的 `daily-hot-api` 与 npm 上已有的 `dailyhotapi` 太相似，npm 不允许注册；因此使用 `@qiangdx/daily-hot-api`，而终端命令保持 `daily-hot-api`。如果 npm 将新版本放入 staged 队列，需要维护者在 npmjs.com 的 **Staged Packages** 页面用 2FA 审批后版本才会真正可安装。
 :::
 
 发布后验证：
 
 ```bash
-npx -y @ttkit/daily-hot-api@latest --version
+npx -y @qiangdx/daily-hot-api@latest --version
 ```
 
 ### 发布后：同步 Agent Skill 的 CLI 固定版本
@@ -338,7 +338,7 @@ npx -y @ttkit/daily-hot-api@latest --version
 skill 用 `CLI_PIN` 固定 npx 使用的精确版本，**确认新版本在 npm 上真正可安装之后**再升级，否则 skill 会去 npx 一个还不存在的版本：
 
 ```bash
-npm view @ttkit/daily-hot-api version --registry=https://registry.npmjs.org/
+npm view @qiangdx/daily-hot-api version --registry=https://registry.npmjs.org/
 ```
 
 必须指定 `--registry`：本机可能配了镜像，而刚发布的版本在镜像上会滞后。两个常见的「还不能升」的状态：
@@ -350,9 +350,9 @@ npm view @ttkit/daily-hot-api version --registry=https://registry.npmjs.org/
 
 | 位置 | 内容 |
 | --- | --- |
-| `skills/daily-hot-api/scripts/lib/cli.mjs` | `CLI_PIN` |
+| `skills/daily-hot-api/scripts/cli.mjs` | `CLI_PIN` |
 | `skills/daily-hot-api/SKILL.md` | `metadata.cli-version` |
-| `skills/daily-hot-api/references/troubleshooting.md` | `npx --yes @ttkit/daily-hot-api@<版本>`、`npm i -g` 示例 |
+| `skills/daily-hot-api/references/troubleshooting.md` | `npx --yes @qiangdx/daily-hot-api@<版本>`、`npm i -g` 示例 |
 | `docs/development/agent-skill.md` | CLI 固定版本说明 |
 
 如果上一个版本在文档里留了「某个特性要 CLI >= X 才生效」这类过渡说明，pin 升上去之后一并删掉（`SKILL.md`、`references/api.md`、`docs/guide/agent-skill.md`、`AGENTS.md`）。

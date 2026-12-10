@@ -157,7 +157,7 @@ export function globalHelp(): string {
   daily-hot-api status                  查看状态
   daily-hot-api logs -f                 跟踪后台日志
   daily-hot-api stop                    停止服务
-  npx -y @ttkit/daily-hot-api start -d  不全局安装，直接用 npx 后台启动
+  npx -y @qiangdx/daily-hot-api start -d  不全局安装，直接用 npx 后台启动
 
 环境变量:
   PORT                    服务端口

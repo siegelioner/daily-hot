@@ -26,6 +26,7 @@ import { motion } from 'motion/react'
 import NumberFlow from '@number-flow/react'
 import { useMemo } from 'react'
 
+import PlatformIcon from '@/components/PlatformIcon'
 import { Sortable, SortableItem, SortableItemHandle } from '@/components/Sortable'
 import { getCategoryValues, getOrderedCategories, HOT_CATEGORY_LIST, HOT_ITEMS } from '@/config/hot-list'
 import { fallbackSourceIcon } from '@/lib/utils'

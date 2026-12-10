@@ -113,7 +113,7 @@ src/cli/commands/          start / stop / status / restart / logs
 skills/daily-hot-api/
   SKILL.md                 # 只允许官方 6 个 frontmatter 字段；<500 行
   scripts/daily-hot.mjs    # 唯一入口：doctor/ensure/status/sources/hot/history/brief/stop
-  scripts/lib/             # cli/http/service/errors，仅 Node 内置模块
+  scripts/             # cli/http/service/errors，仅 Node 内置模块
   references/              # api/sources/history/daily-brief/remote-deploy/troubleshooting
 test/skill/*.test.mjs      # node:test，mock HTTP，不依赖外网
 evals/daily-hot-api/       # 触发评测集 + run-trigger-eval.mjs（catalog/claude/codex）
@@ -122,7 +122,7 @@ evals/daily-hot-api/       # 触发评测集 + run-trigger-eval.mjs（catalog/cl
 
 约定：
 
-- skill 声明最低兼容 CLI 版本（`scripts/lib/cli.mjs` 的 `CLI_PIN` + `SKILL.md` metadata）：本地 CLI >= 该版本时复用，否则 npx 使用该精确版本，禁止 `@latest`；CLI 发版后 1 周内评估更新 pin、`compatibility`、references，并跑测试。
+- skill 声明最低兼容 CLI 版本（`scripts/cli.mjs` 的 `CLI_PIN` + `SKILL.md` metadata）：本地 CLI >= 该版本时复用，否则 npx 使用该精确版本，禁止 `@latest`；CLI 发版后 1 周内评估更新 pin、`compatibility`、references，并跑测试。
 - 启动标记 `.started-by-skill` 的生命周期是正确性要点：在 CLI 确认进程已起来之后、健康检查之前写入；只有 CLI `stop` 返回 0 才删除。健康检查失败或 `stop` 失败都必须保留标记，否则实例再也停不掉。
 - 实例探测先用标记里的 `baseUrl` 打 `/health`（命中就不 spawn CLI），`detectCli()` 结果在进程内缓存；`ensure` 发现旧的 skill 实例不健康时会先 stop 再起新的。
 - `runCommand` 默认在 `os.tmpdir()` 里执行 CLI，**不要**改成继承 cwd：npx 发现 cwd 所在项目能提供同名 bin（package.json 声明了 `daily-hot-api`，或有 `node_modules/.bin/daily-hot-api`）时会无视 `@<version>` 直接跑那个命令，`CLI_PIN` 被静默绕过。在本仓库里跑 skill 就会命中这个坑。

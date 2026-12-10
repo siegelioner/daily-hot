@@ -51,7 +51,7 @@ features:
     linkText: 部署服务
   - icon: 🖥️
     title: 命令行工具
-    details: 已发布 npm 包 @ttkit/daily-hot-api，全局安装后可用 daily-hot-api 命令在前台或后台启动服务，并用 stop/status/logs 管理进程。
+    details: 已发布 npm 包 @qiangdx/daily-hot-api，全局安装后可用 daily-hot-api 命令在前台或后台启动服务，并用 stop/status/logs 管理进程。
     link: /guide/cli
     linkText: 使用 CLI
 ---

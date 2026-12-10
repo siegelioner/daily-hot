@@ -26,7 +26,8 @@
 | `DAILY_HOT_API_BASE_URL` | 空 | 连接已有实例，优先级最高 |
 | `DAILY_HOT_API_SKILL_HOME` | `~/.daily-hot-api-skill` | 本 skill 隔离状态目录 |
 | `DAILY_HOT_API_CLI` | 空 | 指定 `daily-hot-api` 可执行文件 |
-| `DAILY_HOT_API_LOCAL_PORT` | `6689` | 默认探测/启动端口；用户实例跑在自定义端口时用它自动发现 |
+| `DAILY_HOT_API_LOCAL_PORT` | `6689` | 用户自建实例的探测端口；跑在自定义端口时用它自动发现 |
+| `DAILY_HOT_API_SKILL_PORT` | `16689` | 隔离实例的首选端口；被占用时自动换空闲端口 |
 
 ## 退出码
 
@@ -43,7 +44,7 @@
 1. `--base-url` / `DAILY_HOT_API_BASE_URL`：用户已有实例（只读）。
 2. `DAILY_HOT_API_SKILL_HOME` 中 CLI 状态文件指向的实例（本 skill 启动）。
 3. `http://127.0.0.1:6689`：用户自己启动的实例（只读，不 stop）。
-4. 自动启动隔离实例：最小配置，不连 Mongo，不开简报。
+4. 自动启动隔离实例：最小配置，首选端口 `16689`（被占用自动换空闲端口），不连 Mongo，不开简报。
 
 `stop` 只停第 2 种；其余一律不碰。
 
@@ -52,7 +53,7 @@
 - 第 2 步先读 `<skill home>/.started-by-skill` 里的 `baseUrl` 直接探 `/health`，命中就不再 spawn CLI；只有探测失败才回落到 `daily-hot-api status --json`。
 - 启动标记在 CLI 确认进程已起来之后、健康检查之前写入，保证健康检查失败的实例仍然可以被 `stop`。
 - `stop` 只在 CLI 返回 0 时删除标记；失败时保留标记并返回退出码 4。
-- 自动启动的实例写 `HOST=127.0.0.1`，只绑定回环地址（需要 CLI >= 0.1.3，`CLI_PIN` 已固定 0.1.5）。
+- 自动启动的实例写 `HOST=127.0.0.1`，只绑定回环地址（需要 CLI >= 0.1.3，`CLI_PIN` 已固定 1.0.0）。
 - CLI 子进程在中立工作目录（`os.tmpdir()`）里执行，不继承当前 cwd。npx 发现 cwd 所在项目能提供同名 bin 时会无视 `@<version>`、直接跑那个命令，`CLI_PIN` 就被静默绕过；中立目录同时避免 CLI 读到用户 cwd 的 `.env`。
 
 ## 封装的服务端接口
