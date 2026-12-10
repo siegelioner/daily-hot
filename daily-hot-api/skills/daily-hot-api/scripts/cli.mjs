@@ -147,6 +147,8 @@ export function runCommand(command, args = [], options = {}) {
         env: buildChildEnv(options.env, options.stripProxy),
         stdio: ['ignore', 'pipe', 'pipe'],
         shell: IS_WINDOWS,
+        // POSIX 下用独立进程组，超时才能整组杀掉（Windows 走 taskkill /T）。
+        detached: !IS_WINDOWS,
         windowsHide: true,
       });
     } catch (error) {
@@ -161,10 +163,88 @@ export function runCommand(command, args = [], options = {}) {
     let stdout = '';
     let stderr = '';
     let timedOut = false;
-    const timer = setTimeout(() => {
-      timedOut = true;
-      child.kill('SIGKILL');
-    }, timeoutMs);
+    let settled = false;
+    const timers = [];
+
+    const clearTimers = () => {
+      for (const timer of timers) clearTimeout(timer);
+    };
+
+    const settle = (fn, value) => {
+      if (settled) return;
+      settled = true;
+      clearTimers();
+      fn(value);
+    };
+
+    const timeoutError = () =>
+      new SkillError(
+        `命令超时（${Math.round(timeoutMs / 1000)} 秒）：${command} ${args.join(' ')}`,
+        {
+          exitCode: EXIT_CODES.SERVICE,
+          code: 'timeout',
+          details: { command, args },
+        },
+      );
+
+    /**
+     * 杀掉整棵进程树。
+     *
+     * 只在 Windows 上 kill 直接子进程是不够的：`shell: true` 让直接子进程是
+     * cmd.exe，真正干活的 node 孙进程仍然活着并占着 stdout/stderr 管道，
+     * `close` 事件就永远不会触发，Promise 一直挂着——表现为工具调用「已运行
+     * 十几分钟」不结束。这里必须用 taskkill /T 把整棵树带走。
+     */
+    const killTree = () => {
+      const pid = child.pid;
+      if (!pid) {
+        try {
+          child.kill('SIGKILL');
+        } catch {
+          // 进程可能已经退出。
+        }
+        return;
+      }
+      if (IS_WINDOWS) {
+        try {
+          const killer = spawn('taskkill', ['/PID', String(pid), '/T', '/F'], {
+            stdio: 'ignore',
+            windowsHide: true,
+            detached: true,
+          });
+          killer.on('error', () => {});
+          killer.unref();
+        } catch {
+          try {
+            child.kill('SIGKILL');
+          } catch {
+            // 进程可能已经退出。
+          }
+        }
+        return;
+      }
+      try {
+        process.kill(-pid, 'SIGKILL');
+      } catch {
+        try {
+          child.kill('SIGKILL');
+        } catch {
+          // 进程可能已经退出。
+        }
+      }
+    };
+
+    timers.push(
+      setTimeout(() => {
+        timedOut = true;
+        killTree();
+        // 兜底：即使管道被残留孙进程占着、`exit`/`close` 都没来，
+        // 也要在超时后把结果交回调用方，不能让工具调用无限挂起。
+        timers.push(
+          setTimeout(() => settle(reject, timeoutError()), 3_000),
+        );
+      }, timeoutMs),
+    );
 
     child.stdout?.on('data', (chunk) => {
       stdout += chunk.toString();
@@ -174,31 +254,24 @@ export function runCommand(command, args = [], options = {}) {
     });
 
     child.on('error', (error) => {
-      clearTimeout(timer);
-      reject(
-        prerequisiteError(
-          `无法执行命令 ${command}: ${error.message}`,
-          { cause: error.message },
-        ),
+      settle(
+        reject,
+        prerequisiteError(`无法执行命令 ${command}: ${error.message}`, {
+          cause: error.message,
+        }),
       );
     });
 
-    child.on('close', (code) => {
-      clearTimeout(timer);
+    // 用 exit 而不是 close：close 要等所有 stdio 关闭，孙进程占着管道时不会来。
+    child.on('exit', (code) => {
       if (timedOut) {
-        reject(
-          new SkillError(
-            `命令超时（${Math.round(timeoutMs / 1000)} 秒）：${command} ${args.join(' ')}`,
-            {
-              exitCode: EXIT_CODES.SERVICE,
-              code: 'timeout',
-              details: { command, args },
-            },
-          ),
-        );
+        settle(reject, timeoutError());
         return;
       }
-      resolve({ code: code ?? 1, stdout, stderr });
+      // 留一点时间冲刷管道里剩余的输出。
+      timers.push(
+        setTimeout(() => settle(resolve, { code: code ?? 1, stdout, stderr }), 50),
+      );
     });
   });
 }

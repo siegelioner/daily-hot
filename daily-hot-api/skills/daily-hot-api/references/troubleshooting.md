@@ -43,6 +43,14 @@ npm_config_registry=https://registry.npmjs.org/ node scripts/daily-hot.mjs ensur
 ```
 - 报错会带 CLI 输出的尾部；如果出现 `npm ERR!`，先手动执行一次上面的 npx 命令复现。
 
+### 命令一直不结束（后台任务挂着十几分钟）
+
+已修复：旧版本在 Windows 上超时后只结束了 `cmd.exe`，真正的 node 子进程仍占着输出管道，命令永远不会返回。当前版本会整棵进程树一起结束，并在超时后强制返回 `timeout` 错误。
+
+- 如果仍遇到，说明装的是旧包：确认 `node scripts/daily-hot.mjs --version` 是当前版本，或重新安装技能。
+- 手动清理残留：`node scripts/daily-hot.mjs stop`，再到任务管理器结束残留的 `node.exe`（命令行含 `daily-hot-api` 或 `_npx`）。
+- 命令返回 `timeout` 时数据不会被写坏，直接重试即可；实例仍然可用时 `hot` 会立刻返回。
+
 ### 端口被占用
 
 - 隔离实例首选 16689，刻意避开常用的 6689；16689 被占用时自动换空闲端口，不需要手动处理。
