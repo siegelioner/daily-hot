@@ -64,7 +64,6 @@ curl 'http://localhost:6689/hot-lists/zhihu?limit=10'
       "id": "123",
       "title": "热点标题",
       "desc": "可选摘要",
-      "hot": 123456,
       "url": "https://example.com/item/123",
       "mobileUrl": "https://example.com/item/123"
     }

@@ -50,7 +50,7 @@
 
 实现细节（改脚本时要保持）：
 
-- 第 2 步先读 `<skill home>/.started-by-skill` 里的 `baseUrl` 直接探 `/health`，命中就不再 spawn CLI；只有探测失败才回落到 `daily-hot-api status --json`。
+- 第 2 步先读 `<skill home>/.started-by-skill` 里的 `baseUrl` 直接探 `/health`；未命中则直接解析 `<skill home>/daily-hot-api.json`（CLI 写出的 pid/port/version），再探 `/health`。两条路径都不 spawn CLI，因此 `doctor`/`status` 首次运行不会触发 npx 下载。
 - 启动标记在 CLI 确认进程已起来之后、健康检查之前写入，保证健康检查失败的实例仍然可以被 `stop`。
 - `stop` 只在 CLI 返回 0 时删除标记；失败时保留标记并返回退出码 4。
 - 自动启动的实例写 `HOST=127.0.0.1`，只绑定回环地址（需要 CLI >= 0.1.3，`CLI_PIN` 已固定 1.0.0）。
@@ -124,7 +124,7 @@ GET /hot-lists/:source
   "updateTime": "2026-11-02T06:00:00.000Z",
   "total": 10,
   "data": [
-    { "id": "1", "title": "标题", "desc": "摘要（可能很长）", "hot": 123, "url": "https://..." }
+    { "id": "1", "title": "标题", "desc": "摘要（可能很长）", "url": "https://..." }
   ]
 }
 ```

@@ -1,6 +1,6 @@
 ---
 name: daily-hot-api
-version: "1.0.0"
+version: "1.0.1"
 display_name: 每日热榜聚合
 display_name_en: Daily Hot Lists
 description_zh: 聚合 90 余个中文与全球平台的热榜（微博热搜、抖音、头条、快手、知乎热榜、B站、百度、京东、淘宝、GitHub 等），支持跨平台汇总、历史热点检索与 AI 每日简报。
@@ -11,7 +11,7 @@ agent_created: true
 compatibility: Requires Node.js >= 22.20 and npx; npm registry and hot-list upstream sites must be reachable. First run downloads @qiangdx/daily-hot-api (~1 MB) and starts a local service. Tested on Node 22.23.2 and 24.x; the CLI package itself declares >= 24.
 metadata:
   author: Easton
-  version: "1.0.0"
+  version: "1.0.1"
   homepage: https://gitee.com/lionqiang/daily-hot
   repository: https://gitee.com/lionqiang/daily-hot
   cli-version: "1.0.0"
@@ -36,18 +36,22 @@ metadata:
 
 不要用于：抓取文章正文、抓取任意 URL、评论内容、实时监控/推送、没有热榜来源的一般新闻检索。
 
-## 第一步：自检
+## 开始使用
+
+只想查热榜时，直接跳到下面的「快速开始」；`doctor` 只是排查工具，不是每次任务的必经步骤。
+
+需要自检时：
 
 ```bash
 node scripts/daily-hot.mjs doctor
 ```
 
-`doctor` 会输出 Node 版本、CLI 可用性、服务实例状态和建议。若 `status` 为 `ok` 或 `degraded` 即可继续；`blocked` 时按 `suggestions` 修复（通常是 Node 版本过低）。
+`doctor` 只做本地检查（Node 版本、CLI 配置、状态文件），**不下载 CLI、不启动服务**，正常 1 秒内返回。`blocked` 按 `suggestions` 修复（通常是 Node 版本过低）；`degraded` 只表示还没有实例或 Mongo 未连接，直接执行 `hot` 即可，不要反复重跑 `doctor`。
 
 ## 快速开始
 
 ```bash
-# 1. 确保服务可用（首次运行会通过 npx 下载 CLI 并启动隔离实例，约 5–20 秒）
+# 1.（可选）提前启动服务；直接执行 hot 也会自动启动，不需要先 ensure
 node scripts/daily-hot.mjs ensure
 
 # 2. 不知道有哪些来源时先列出
@@ -56,6 +60,8 @@ node scripts/daily-hot.mjs sources
 # 3. 取热榜（默认 10 条，desc 已截断，适合直接阅读）
 node scripts/daily-hot.mjs hot zhihu --limit 10
 ```
+
+首次运行会通过 npx 下载约 1 MB 的 CLI，再启动隔离实例；网络慢时可能需要几十秒，**不要因为等待就重复执行命令**，后续运行会复用本地缓存。
 
 输出为 JSON，例如：
 
@@ -67,7 +73,7 @@ node scripts/daily-hot.mjs hot zhihu --limit 10
   "updatedAt": "2026-11-02T06:00:00.000Z",
   "total": 10,
   "items": [
-    { "rank": 1, "title": "热点标题", "hot": 123456, "url": "https://..." }
+    { "rank": 1, "title": "热点标题", "url": "https://..." }
   ]
 }
 ```

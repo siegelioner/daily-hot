@@ -6,10 +6,12 @@
 node scripts/daily-hot.mjs doctor
 ```
 
+`doctor` 只读本地信息，不下载 CLI、不启动服务，正常 1 秒内返回；卡住时先怀疑网络，不要反复重跑。
+
 `status` 取值：
 
 - `ok`：Node 版本满足、找到可用实例、Mongo 已连接（或实例无需 Mongo 的实时能力可用）。
-- `degraded`：能工作但有限制（例如 Mongo 未连接、只有实时热榜可用）。
+- `degraded`：能工作但有限制（例如 Mongo 未连接、只有实时热榜可用），直接跑 `hot` 即可。
 - `blocked`：前置条件不满足（通常是 Node 版本过低），按 `suggestions` 修复。
 
 ## 常见问题
@@ -26,7 +28,7 @@ node scripts/daily-hot.mjs doctor
 
 ### 首次 ensure 很慢或失败
 
-- 首次会通过 `npx --yes @qiangdx/daily-hot-api@1.0.0` 下载 CLI（约 1 MB，通常 5–20 秒）。
+- 首次会通过 `npx --yes --prefer-offline @qiangdx/daily-hot-api@1.0.0` 下载 CLI（约 1 MB，通常 5–20 秒）；已缓存时优先用本地缓存，不再每次联网校验。
 - 网络受限/国内网络可先配置镜像再重试：
 
 ```bash

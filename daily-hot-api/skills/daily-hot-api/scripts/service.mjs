@@ -35,6 +35,9 @@ export const DEFAULT_PORT = 6689;
  */
 export const ISOLATED_PORT = 16689;
 
+/** CLI 写入的运行状态文件（与 src/cli/paths.ts 的 APP_NAME 对齐）。 */
+const CLI_STATE_FILE = 'daily-hot-api.json';
+
 const START_TIMEOUT_MS = 90_000;
 
 /**
@@ -135,21 +138,37 @@ async function choosePort() {
 }
 
 /**
- * 读取 skill 专属状态目录里 CLI 记录的状态。
+ * 直接读取 skill 专属状态目录里 CLI 记录的状态文件。
+ *
+ * 以前这里会执行 `daily-hot-api status --json`，首次运行会触发 npx 下载，
+ * 导致 doctor/status 在网络慢时长时间挂起。状态文件本身包含 pid/port/host/
+ * version，足够判断去哪个地址探 /health，不需要再 spawn 一个 CLI 进程。
+ *
  * 未运行或状态损坏时返回 null，不抛错。
  */
 export async function readSkillServiceStatus(home = resolveSkillHome()) {
-  try {
-    const result = await runCli(['status', '--json', '--home', home], {
-      timeoutMs: 20_000,
-      tolerateFailure: true,
-    });
-    const parsed = parseJsonOutput(result.stdout);
-    if (!parsed || parsed.running !== true || !parsed.url) return null;
-    return parsed;
-  } catch {
+  const state = await readJsonFile(path.join(home, CLI_STATE_FILE));
+  if (!state || state.running === false) return null;
+
+  const pid = state.pid;
+  const port = state.port;
+  if (
+    !Number.isInteger(pid) ||
+    pid <= 0 ||
+    !Number.isInteger(port) ||
+    port < 1 ||
+    port > 65535
+  ) {
     return null;
   }
+
+  return {
+    running: true,
+    url: `http://127.0.0.1:${port}`,
+    pid,
+    port,
+    version: typeof state.version === 'string' ? state.version : null,
+  };
 }
 
 function parseJsonOutput(text) {
@@ -222,8 +241,8 @@ export async function inspectService(options = {}) {
 
   const home = resolveSkillHome();
 
-  // 先用 marker 里记录的地址直接探 /health：命中就省掉一次 CLI 子进程
-  // （detectCli 的版本探测 + `status --json`），这是最常走的路径。
+  // 先用 marker 里记录的地址直接探 /health：命中就完全不需要碰 CLI，
+  // 这是最常走的路径。未命中再读 CLI 状态文件，同样不 spawn 进程。
   const marker = await readMarker(home);
   if (marker?.baseUrl) {
     const baseUrl = normalizeBaseUrl(marker.baseUrl);

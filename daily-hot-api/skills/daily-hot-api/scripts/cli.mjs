@@ -3,7 +3,7 @@
  *
  * 策略（对应 references/ 里的“版本策略”）：
  *   1. DAILY_HOT_API_CLI 指定的命令优先（测试/特殊安装路径用）；
- *   2. 否则用 `npx --yes @qiangdx/daily-hot-api@<CLI_PIN>`，禁用 @latest。
+ *   2. 否则用 `npx --yes --prefer-offline @qiangdx/daily-hot-api@<CLI_PIN>`，禁用 @latest。
  *
  * 不再优先使用 PATH 中的全局 daily-hot-api：本项目与上游包共用同一个 bin 名，
  * 若使用者的机器上装过官方 @ttkit/daily-hot-api，会被误命中而拿不到新增的热榜源。
@@ -235,9 +235,9 @@ async function probeCli() {
   return {
     kind: 'npx',
     command: 'npx',
-    prefixArgs: ['--yes', `${CLI_PKG}@${CLI_PIN}`],
+    prefixArgs: ['--yes', '--prefer-offline', `${CLI_PKG}@${CLI_PIN}`],
     version: CLI_PIN,
-    note: `未指定 DAILY_HOT_API_CLI，使用固定版本的 npx：首次运行会下载 ${CLI_PKG}@${CLI_PIN}（约 1 MB）。`,
+    note: `未指定 DAILY_HOT_API_CLI，使用固定版本的 npx：首次运行会下载 ${CLI_PKG}@${CLI_PIN}（约 1 MB）；已缓存时优先用本地缓存，避免每次联网校验。`,
   };
 }
 

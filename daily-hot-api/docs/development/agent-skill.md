@@ -52,7 +52,7 @@ SKILL.md 只保留高频步骤和硬规则；详细接口、来源、排障放 `
 - 配置 `skill.env`：随机/默认端口、`BRIEF_ENABLED=false`、`SCHEDULER_AUTO_START=false`、`MONGODB_URI` 指向不可达地址（避免误连用户 Mongo）。
 - 启动标记：`.started-by-skill`；`stop` 只处理带标记的实例。
 - 标记在 CLI 确认进程已启动之后、健康检查之前写入；`stop` 只在 CLI 返回 0 时删除标记。健康检查失败或停止失败都不会丢标记，保证实例始终可停。
-- 实例探测优先读标记里的 `baseUrl` 直接打 `/health`，命中就不再 spawn CLI；`detectCli()` 的结果在单进程内缓存。
+- 实例探测优先读标记里的 `baseUrl` 直接打 `/health`；没有标记时直接解析 CLI 状态文件 `daily-hot-api.json`（pid/port/version）再探 `/health`。整条路径不 spawn CLI，`doctor`/`status` 不会因为 npx 首次下载而卡住；`detectCli()` 只做本地判定，结果在单进程内缓存。
 - 用户自己启动的实例永远只读：不 stop、不改配置。
 
 ## 脚本契约
