@@ -28,6 +28,7 @@ import { useMemo } from 'react'
 
 import { Sortable, SortableItem, SortableItemHandle } from '@/components/Sortable'
 import { getCategoryValues, getOrderedCategories, HOT_CATEGORY_LIST, HOT_ITEMS } from '@/config/hot-list'
+import { fallbackSourceIcon } from '@/lib/utils'
 import { useAppStore } from '@/store/useAppStore'
 
 const MotionSurface = motion.create(Surface)
@@ -168,6 +169,7 @@ export default function HotSettings() {
                                 alt={raw.label}
                                 className="rounded-md shrink-0"
                                 height={16}
+                                onError={fallbackSourceIcon}
                                 src={`/images/${value}.svg`}
                                 width={16}
                               />
@@ -291,6 +293,7 @@ export default function HotSettings() {
                                       alt={raw.label}
                                       className="rounded-md shrink-0"
                                       height={16}
+                                      onError={fallbackSourceIcon}
                                       src={`/images/${value}.svg`}
                                       width={16}
                                     />

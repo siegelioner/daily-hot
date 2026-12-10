@@ -158,3 +158,15 @@ export function smoothScrollTo(top: number): void {
 
   requestAnimationFrame(step)
 }
+
+/**
+ * @description: 榜单图标加载失败时回退到默认图标
+ * 破图时浏览器会把 alt 文本渲染在 img 元素内（如「京东热销榜」竖排换行），
+ * 撑破卡片布局。回退到 default.svg 可避免样式变形；用 dataset 标记防止死循环。
+ */
+export function fallbackSourceIcon(event: { currentTarget: HTMLImageElement }) {
+  const img = event.currentTarget
+  if (img.dataset.fallbackApplied === '1') return
+  img.dataset.fallbackApplied = '1'
+  img.src = '/images/default.svg'
+}

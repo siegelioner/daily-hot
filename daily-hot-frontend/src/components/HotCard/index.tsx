@@ -19,7 +19,7 @@ import BlurFade from '@/components/BlurFade'
 import SkeletonCard from '@/components/SkeletonCard'
 import { CLIENT_COOLDOWN_SECONDS, RESPONSE } from '@/config/response'
 import { FatalRequestError, useRequest } from '@/hooks/use-request'
-import { smoothScrollTo } from '@/lib/utils'
+import { fallbackSourceIcon, smoothScrollTo } from '@/lib/utils'
 import { useAppStore } from '@/store/useAppStore'
 
 function HotCard({ value, label, tip, prefix, suffix }: HotListConfig) {
@@ -168,6 +168,7 @@ function HotCard({ value, label, tip, prefix, suffix }: HotListConfig) {
             alt={`${label}${tip}`}
             className="rounded-md shrink-0"
             height={24}
+            onError={fallbackSourceIcon}
             src={`/images/${value}.svg`}
             width={24}
           />
